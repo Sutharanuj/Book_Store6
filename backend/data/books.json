@@ -1,0 +1,92 @@
+[
+  {
+    "id": "B001",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "category": "Fiction",
+    "isbn": "9780743273565",
+    "totalCopies": 3,
+    "availableCopies": 3
+  },
+  {
+    "id": "B002",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Fiction",
+    "isbn": "9780061120084",
+    "totalCopies": 2,
+    "availableCopies": 2
+  },
+  {
+    "id": "B003",
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "Dystopian",
+    "isbn": "9780451524935",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "B004",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Programming",
+    "isbn": "9780132350884",
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": "B005",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "category": "Programming",
+    "isbn": "9780201616224",
+    "totalCopies": 3,
+    "availableCopies": 3
+  },
+  {
+    "id": "B006",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "category": "History",
+    "isbn": "9780062316097",
+    "totalCopies": 2,
+    "availableCopies": 2
+  },
+  {
+    "id": "B007",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Self-Help",
+    "isbn": "9780735211292",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "B008",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "category": "Fiction",
+    "isbn": "9780062315007",
+    "totalCopies": 3,
+    "availableCopies": 3
+  },
+  {
+    "id": "B009",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "category": "Programming",
+    "isbn": "9780262033848",
+    "totalCopies": 2,
+    "availableCopies": 2
+  },
+  {
+    "id": "B010",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Fiction",
+    "isbn": "9780141439518",
+    "totalCopies": 2,
+    "availableCopies": 2
+  }
+]

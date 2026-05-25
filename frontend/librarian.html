@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharishi Ved Vyas Education Trust &mdash; Librarian Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">MV</span>
+        <div>
+          <div class="brand-name">Maharishi Ved Vyas</div>
+          <div class="brand-tag">Librarian Desk</div>
+        </div>
+      </a>
+      <div class="menu-wrap">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div id="menuDropdown" class="menu-dropdown hidden" role="menu">
+          <a class="menu-item" href="/index.html" role="menuitem">
+            <span class="menu-icon">&#127968;</span>
+            <span>Home</span>
+          </a>
+          <a class="menu-item" href="/user.html" role="menuitem">
+            <span class="menu-icon">&#128218;</span>
+            <span>Member</span>
+          </a>
+          <button id="changePinBtn" class="menu-item hidden" role="menuitem" type="button">
+            <span class="menu-icon">&#128274;</span>
+            <span>Change PIN</span>
+          </button>
+          <button id="logoutBtn" class="menu-item hidden" role="menuitem" type="button">
+            <span class="menu-icon">&#10148;</span>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page" id="appMain">
+    <section class="stats-row" id="statsRow"></section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="pending">Pending Applications <span class="tab-count" id="countPending">0</span></button>
+      <button class="tab" data-tab="requests">New Book Req <span class="tab-count" id="countRequests">0</span></button>
+      <button class="tab" data-tab="issued">Issued Books <span class="tab-count" id="countIssued">0</span></button>
+      <button class="tab" data-tab="catalogue">Catalogue</button>
+      <button class="tab" data-tab="add">Add Book</button>
+    </div>
+
+    <section class="tab-panel" id="panel-pending">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Pending Applications</h2>
+            <p class="muted">Approve to issue the book (due date is automatically one week from now) or reject.</p>
+          </div>
+          <button class="btn ghost" id="refreshPending">Refresh</button>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-requests">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>New Book Requests</h2>
+            <p class="muted">Books members have asked for that we don't carry yet. Mark as Approved (will acquire), Rejected, or Fulfilled (already added to catalogue).</p>
+          </div>
+          <button class="btn ghost" id="refreshRequests" type="button">Refresh</button>
+        </div>
+        <div id="requestsList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-issued">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Issued Books</h2>
+            <p class="muted">Search by borrower name, phone, book title, or author.</p>
+          </div>
+          <div class="head-actions">
+            <a class="btn ghost" href="/api/export/issued.csv">Export CSV</a>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input id="issuedSearch" type="text" placeholder="Search borrower or book&hellip;" />
+          <label class="checkbox">
+            <input type="checkbox" id="activeOnly" checked /> Only active loans
+          </label>
+        </div>
+        <div id="issuedList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-catalogue">
+      <div class="panel">
+        <div class="panel-head"><h2>Full Catalogue</h2></div>
+        <div id="catalogueList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-add">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Add a Book to the Catalogue</h2>
+          <p class="muted">Adds a new title with the specified number of copies.</p>
+        </div>
+        <form id="addBookForm" class="form two-col" enctype="multipart/form-data">
+          <label><span>Book name *</span><input name="title" required /></label>
+          <label><span>Author *</span><input name="author" required /></label>
+          <label><span>Category</span><input name="category" placeholder="Fiction, Programming&hellip;" /></label>
+          <label><span>Book No.</span><input name="isbn" /></label>
+          <label><span>Number of copies</span><input name="totalCopies" type="number" min="1" value="1" /></label>
+          <label class="full">
+            <span>Cover image (optional, max 5&nbsp;MB)</span>
+            <input name="cover" id="coverInput" type="file" accept="image/*" />
+            <img id="coverPreview" class="cover-preview hidden" alt="Cover preview" />
+          </label>
+          <div class="form-actions full">
+            <button type="submit" class="btn primary">Add Book</button>
+            <span id="addMessage" class="form-message"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="authModal" class="auth-modal" role="dialog" aria-modal="true">
+    <div class="auth-card">
+
+      <div class="auth-screen" id="screen-login">
+        <h2>Librarian sign in</h2>
+        <p class="muted">Enter your 4-digit PIN.</p>
+        <div class="pin-display" id="pinDisplay">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div class="pin-pad" id="pinPad">
+          <button type="button" class="pin-key" data-digit="1">1</button>
+          <button type="button" class="pin-key" data-digit="2">2</button>
+          <button type="button" class="pin-key" data-digit="3">3</button>
+          <button type="button" class="pin-key" data-digit="4">4</button>
+          <button type="button" class="pin-key" data-digit="5">5</button>
+          <button type="button" class="pin-key" data-digit="6">6</button>
+          <button type="button" class="pin-key" data-digit="7">7</button>
+          <button type="button" class="pin-key" data-digit="8">8</button>
+          <button type="button" class="pin-key" data-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-action" id="pinClear" aria-label="Clear">&#x21BA;</button>
+          <button type="button" class="pin-key" data-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-action" id="pinBack" aria-label="Backspace">&#x232B;</button>
+        </div>
+        <p id="loginMessage" class="form-message"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="overdueModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="overdueClose" aria-label="Close">&times;</button>
+      <h2>Overdue Books</h2>
+      <p class="muted">Borrowers whose due date has passed. Tap the call button to dial them directly.</p>
+      <div id="overdueList"></div>
+    </div>
+  </div>
+
+  <div id="changePinModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="changePinClose" aria-label="Close">&times;</button>
+      <h2>Change PIN</h2>
+      <p class="muted">Enter your current 4-digit PIN and pick a new one.</p>
+      <form id="changePinForm" class="form">
+        <label>
+          <span>Current PIN</span>
+          <input name="currentPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required class="pin-input" />
+        </label>
+        <label>
+          <span>New PIN</span>
+          <input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required class="pin-input" />
+        </label>
+        <label>
+          <span>Confirm new PIN</span>
+          <input name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required class="pin-input" />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelChangePin">Cancel</button>
+          <button type="submit" class="btn primary">Update PIN</button>
+        </div>
+        <p id="changePinMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; Maharishi Ved Vyas Education Trust (Regd.) &middot; Regd. No. HR/2025/073833 &middot; Jodhpuria, Sirsa</p></div>
+  </footer>
+
+  <script src="/js/librarian.js"></script>
+</body>
+</html>

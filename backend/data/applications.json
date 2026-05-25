@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Ampjz6o9559A2",
+    "bookId": "B001",
+    "bookTitle": "The Great Gatsby",
+    "bookAuthor": "F. Scott Fitzgerald",
+    "userName": "anuj",
+    "userPhone": "7374090074",
+    "userEmail": "",
+    "appliedAt": "2026-05-24T16:12:03.785Z",
+    "status": "returned",
+    "approvedAt": "2026-05-24T16:12:10.579Z",
+    "dueDate": "2026-05-31T16:12:10.579Z",
+    "returnedAt": "2026-05-24T17:53:58.124Z"
+  }
+]

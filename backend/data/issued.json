@@ -1,0 +1,15 @@
+[
+  {
+    "id": "Impjz6thw6ORK",
+    "applicationId": "Ampjz6o9559A2",
+    "bookId": "B001",
+    "bookTitle": "The Great Gatsby",
+    "bookAuthor": "F. Scott Fitzgerald",
+    "borrowerName": "anuj",
+    "borrowerPhone": "7374090074",
+    "borrowerEmail": "",
+    "issuedAt": "2026-05-24T16:12:10.579Z",
+    "dueDate": "2026-05-31T16:12:10.579Z",
+    "returnedAt": "2026-05-24T17:53:58.124Z"
+  }
+]

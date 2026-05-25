@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharishi Ved Vyas Education Trust &mdash; Member Area</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">MV</span>
+        <div>
+          <div class="brand-name">Maharishi Ved Vyas</div>
+          <div class="brand-tag">Member Area</div>
+        </div>
+      </a>
+      <div class="menu-wrap">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div id="menuDropdown" class="menu-dropdown hidden" role="menu">
+          <button class="menu-item" type="button" id="menuMyRequests" role="menuitem">
+            <span class="menu-icon">&#128221;</span>
+            <span>My Requests</span>
+          </button>
+          <button class="menu-item" type="button" id="menuNewBook" role="menuitem">
+            <span class="menu-icon">&#10133;</span>
+            <span>Request a New Book</span>
+          </button>
+          <a class="menu-item" href="/librarian.html" role="menuitem">
+            <span class="menu-icon">&#128737;</span>
+            <span>Login as Librarian</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Browse the Catalogue</h2>
+        <p class="muted">Search by title, author, category, or ISBN. Apply for any book that has copies available.</p>
+      </div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search by title, author, category, ISBN&hellip;" />
+        <button id="searchBtn" class="btn primary">Search</button>
+        <button id="clearBtn" class="btn ghost">Show all</button>
+      </div>
+      <div id="bookGrid" class="book-grid"></div>
+      <p id="noResults" class="empty hidden">No books matched your search.</p>
+    </section>
+
+  </main>
+
+  <div id="myRequestsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="myRequestsClose" aria-label="Close">&times;</button>
+      <h2>My Applications &amp; Requests</h2>
+      <p class="muted">Enter your phone number to see every book you applied for and every new-book request you made.</p>
+      <div class="search-bar">
+        <input id="lookupPhone" type="text" placeholder="Your phone number" />
+        <button id="lookupBtn" class="btn primary">Look up</button>
+      </div>
+      <div id="myApplications"></div>
+      <div id="myRequests"></div>
+    </div>
+  </div>
+
+  <div id="applyModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h2>Apply for a Book</h2>
+      <p id="modalBookInfo" class="muted"></p>
+      <form id="applyForm" class="form" novalidate>
+        <label>
+          <span>Full name * (min 3 characters)</span>
+          <input name="userName" type="text" required minlength="3" />
+        </label>
+        <label>
+          <span>Phone number * (10 digits)</span>
+          <input name="userPhone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" placeholder="9876543210" />
+        </label>
+        <label>
+          <span>Email (optional)</span>
+          <input name="userEmail" type="email" />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelApply">Cancel</button>
+          <button type="submit" class="btn primary">Submit Application</button>
+        </div>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="requestModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="requestModalClose" aria-label="Close">&times;</button>
+      <h2>Request a New Book</h2>
+      <p class="muted">Tell us what you'd like to read. The librarian will get back to you.</p>
+      <form id="requestForm" class="form" novalidate>
+        <label><span>Book title *</span><input name="title" type="text" required minlength="2" /></label>
+        <label><span>Author (if known)</span><input name="author" type="text" /></label>
+        <label><span>Why do you want it? (optional)</span><input name="notes" type="text" placeholder="e.g. recommended by a friend, for an exam&hellip;" /></label>
+        <label><span>Your name * (min 3 characters)</span><input name="userName" type="text" required minlength="3" /></label>
+        <label><span>Phone number * (10 digits)</span><input name="userPhone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" placeholder="9876543210" /></label>
+        <label><span>Email (optional)</span><input name="userEmail" type="email" /></label>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelRequest">Cancel</button>
+          <button type="submit" class="btn primary">Submit Request</button>
+        </div>
+        <p id="requestFormMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; Maharishi Ved Vyas Education Trust (Regd.) &middot; Regd. No. HR/2025/073833 &middot; Jodhpuria, Sirsa</p></div>
+  </footer>
+
+  <script src="/js/user.js"></script>
+</body>
+</html>
